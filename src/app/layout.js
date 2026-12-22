@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 
 export const metadata = {
   title: 'Virendra Vikram Singh | Portfolio',
-  description: 'Portfolio of Virendra Vikram Singh, web developer and AI enthusiast.',
+  description: 'Virendra Vikram Singh builds React and Next.js websites and designs Python evaluation tasks for AI coding agents.',
 };
 
 export default function RootLayout({ children }) {
