@@ -36,8 +36,10 @@ export default function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Unable to send your message.');
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.accepted !== true) {
+        throw new Error(result?.error || 'The form is unavailable. Please email me directly.');
+      }
       setSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
     } catch (requestError) {
@@ -80,7 +82,7 @@ export default function Contact() {
           transition={{ delay: 0.5 }}
         >
           <h3>Contact Information</h3>
-          <p><FaEnvelope className={styles.icon} /><strong>Email:</strong>virendrasingh6011@gmail.com</p>
+          <p><FaEnvelope className={styles.icon} /><strong>Email:</strong><a href="mailto:virendrasingh6011@gmail.com">virendrasingh6011@gmail.com</a></p>
           <p><FaPhone className={styles.icon} /><strong>Phone:</strong>+91 9651460817</p>
           <p><FaMapMarker className={styles.icon} /><strong>Location:</strong>Lucknow, UP</p>
 
@@ -108,6 +110,9 @@ export default function Contact() {
           <motion.input
             type="text"
             name="name"
+            aria-label="Your name"
+            autoComplete="name"
+            maxLength={100}
             placeholder="Your Name"
             value={formData.name}
             onChange={handleChange}
@@ -117,6 +122,9 @@ export default function Contact() {
           <motion.input
             type="email"
             name="email"
+            aria-label="Your email"
+            autoComplete="email"
+            maxLength={254}
             placeholder="Your Email"
             value={formData.email}
             onChange={handleChange}
@@ -125,6 +133,8 @@ export default function Contact() {
           />
           <motion.textarea
             name="message"
+            aria-label="Your message"
+            maxLength={4000}
             placeholder="Your Message"
             rows="3"
             value={formData.message}
@@ -150,10 +160,10 @@ export default function Contact() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
             >
-              Thank you! Your message has been sent successfully.
+              Thanks! Your message was accepted for delivery.
             </motion.p>
           )}
-          {error && <p className={styles.errorMessage} role="alert">{error}</p>}
+          {error && <p className={styles.errorMessage} role="alert">{error}{' '}<a href="mailto:virendrasingh6011@gmail.com">Open email app</a></p>}
         </motion.form>
       </div>
     </motion.section>
